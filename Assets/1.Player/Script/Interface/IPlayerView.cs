@@ -1,0 +1,18 @@
+using UnityEngine;
+
+/// <summary>
+/// Present가 플레이어 View에 요구하는 기능을 정의
+/// </summary>
+public interface IPlayerView 
+{
+    /// <summary>
+    /// 현재 이동 입력(방향과 세기)
+    /// </summary>
+    public Vector2 MoveInput { get; }
+
+    /// <summary>
+    /// 계산이 끝난 이동 속도를 화면의 플레이어에 적용한다
+    /// </summary>
+    /// <param name="velocity">적용할 속도</param>
+    public void SetLinearVelocity(Vector2 velocity);
+}
