@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using System;
 public class PlayerPresenter
 {
     private readonly IPlayerView _view;
@@ -26,7 +28,9 @@ public class PlayerPresenter
         _view.SetLinearVelocity(_view.MoveInput * _statData.MoveSpeed);
     }
 
-    
+    /// <summary>
+    /// 좌우 입력 방향이 바뀌었을 때만 View의 Y축 각도를 변경한다
+    /// </summary>
     public void UpdateLookAt()
     {
         float inputX = _view.MoveInput.x;
@@ -37,5 +41,19 @@ public class PlayerPresenter
 
         _isFacingRight = isFacingRight;
         _view.SetRotationY(isFacingRight ? 180.0f : 0.0f);
+    }
+
+    /// <summary>
+    /// 취소될 때까지 공격 간격만큼 대기한 뒤 View에 공격 1회를 지시한다
+    /// </summary>
+    /// <param name="ct">반복을 멈출 때 사용하는 취소 토큰</param>
+    public async UniTaskVoid RepeatAttack(CancellationToken ct)
+    {
+        while(ct.IsCancellationRequested == false)
+        {
+            await UniTask.Delay(TimeSpan.FromSeconds(_statData.AttackInterval), cancellationToken: ct);
+            _view.PlayAttack();
+            //공격 판정
+        }
     }
 }

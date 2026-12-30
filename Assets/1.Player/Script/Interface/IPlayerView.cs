@@ -21,4 +21,9 @@ public interface IPlayerView
     /// </summary>
     /// <param name="y">적용할 Y축 각도(도 단위)</param>
     public void SetRotationY(float y);
+
+    /// <summary>
+    /// 공격 시 발생하는 것들을 호출하는 함수
+    /// </summary>
+    public void PlayAttack();
 }
