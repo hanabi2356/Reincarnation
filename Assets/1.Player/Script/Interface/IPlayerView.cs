@@ -15,4 +15,10 @@ public interface IPlayerView
     /// </summary>
     /// <param name="velocity">적용할 속도</param>
     public void SetLinearVelocity(Vector2 velocity);
+
+    /// <summary>
+    /// X, Z 각도는 유지하고 Y 각도만 변경한다.
+    /// </summary>
+    /// <param name="y">적용할 Y축 각도(도 단위)</param>
+    public void SetRotationY(float y);
 }

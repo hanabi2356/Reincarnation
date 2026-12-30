@@ -11,7 +11,6 @@ public class PlayerView : MonoBehaviour, IPlayerView
     private Rigidbody2D _rb;
     private PlayerPresenter _presenter;
 
-
     public Vector2 MoveInput => _inputAction.action.ReadValue<Vector2>();
 
     private void Awake()
@@ -34,9 +33,21 @@ public class PlayerView : MonoBehaviour, IPlayerView
     {
         _rb.linearVelocity = velocity;
     }
+    public void SetRotationY(float y)
+    {
+        Vector3 currentAngle = transform.eulerAngles;
 
+        transform.rotation = Quaternion.Euler(currentAngle.x, y, currentAngle.z);
+    }
+
+    private void Update()
+    {
+        _presenter.UpdateLookAt();
+    }
     private void FixedUpdate()
     {
         _presenter.UpdateMovement();
     }
+
+    
 }

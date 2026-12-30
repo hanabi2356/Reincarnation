@@ -6,6 +6,7 @@ public class PlayerPresenter
     private readonly IPlayerView _view;
     private readonly PlayerStatData _statData;
 
+    private bool _isFacingRight;
     /// <summary>
     /// 사용할 View와 Model을 외부에서 받아 저장한다.
     /// </summary>
@@ -23,5 +24,18 @@ public class PlayerPresenter
     public void UpdateMovement()
     {
         _view.SetLinearVelocity(_view.MoveInput * _statData.MoveSpeed);
+    }
+
+    
+    public void UpdateLookAt()
+    {
+        float inputX = _view.MoveInput.x;
+        if (inputX == 0.0f) return;
+
+        bool isFacingRight = inputX > 0.0f;
+        if (isFacingRight == _isFacingRight) return;
+
+        _isFacingRight = isFacingRight;
+        _view.SetRotationY(isFacingRight ? 180.0f : 0.0f);
     }
 }
