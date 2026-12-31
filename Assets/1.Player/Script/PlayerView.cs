@@ -8,7 +8,8 @@ using System.Threading;
 public class PlayerView : MonoBehaviour, IPlayerView
 {
     
-    [SerializeField, Tooltip("Player/Move 할당")] InputActionReference _inputAction; 
+    [SerializeField, Tooltip("Player/Move 할당")] InputActionReference _inputAction;
+    [SerializeField] LayerMask _targetLayer;
     [SerializeField] private PlayerStatData _statData;
     //나중에 Addressables로 옮긴 후 거기서 로드하는 방식으로 변경예정
     [SerializeField] ParticleSystem _attackEffect;
@@ -69,5 +70,10 @@ public class PlayerView : MonoBehaviour, IPlayerView
         // 재생 중에 Play()만 호출하면 무시되므로, 먼저 비우고 다시 재생한다
         _attackEffect.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         _attackEffect.Play(true);
+    }
+
+    public Collider2D[] OverlapCheck()
+    {
+        return Physics2D.OverlapCircleAll(transform.position, _statData.AttackDistance, _targetLayer);
     }
 }

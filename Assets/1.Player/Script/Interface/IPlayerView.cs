@@ -26,4 +26,11 @@ public interface IPlayerView
     /// 공격 시 발생하는 것들을 호출하는 함수
     /// </summary>
     public void PlayAttack();
+
+    /// <summary>
+    /// 플레이어 중심의 공격 범위 안에 있는 대상 레이어의 콜라이더를 모두 반환한다
+    /// </summary>
+    /// <returns></returns>
+    public Collider2D[] OverlapCheck();
+    
 }

@@ -3,12 +3,15 @@ using UnityEngine.InputSystem;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using System;
+using System.Collections.Generic;
 public class PlayerPresenter
 {
     private readonly IPlayerView _view;
     private readonly PlayerStatData _statData;
 
     private bool _isFacingRight;
+    private Collider2D[] _overlaps;
+
     /// <summary>
     /// 사용할 View와 Model을 외부에서 받아 저장한다.
     /// </summary>
@@ -43,6 +46,7 @@ public class PlayerPresenter
         _view.SetRotationY(isFacingRight ? 180.0f : 0.0f);
     }
 
+    
     /// <summary>
     /// 취소될 때까지 공격 간격만큼 대기한 뒤 View에 공격 1회를 지시한다
     /// </summary>
@@ -53,7 +57,8 @@ public class PlayerPresenter
         {
             await UniTask.Delay(TimeSpan.FromSeconds(_statData.AttackInterval), cancellationToken: ct);
             _view.PlayAttack();
-            //공격 판정
+            _overlaps = _view.OverlapCheck();
+            //실제 히트
         }
     }
 }
