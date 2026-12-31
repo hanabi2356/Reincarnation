@@ -29,6 +29,8 @@ public class PlayerPresenter
     public void UpdateMovement()
     {
         _view.SetLinearVelocity(_view.MoveInput * _statData.MoveSpeed);
+        _view.PlayMoveAnimation(_statData.MoveSpeed, _view.MoveInput != Vector2.zero);
+
     }
 
     /// <summary>

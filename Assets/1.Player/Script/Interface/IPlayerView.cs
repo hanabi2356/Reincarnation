@@ -32,5 +32,13 @@ public interface IPlayerView
     /// </summary>
     /// <returns></returns>
     public Collider2D[] OverlapCheck();
+
+    /// <summary>
+    /// 플레이어가 움직일 때 Walk 애니메이션을 재생하는 함수
+    /// 이동속도에 따라 애니메이션 재생 속도를 높인다
+    /// </summary>
+    /// <param name="moveSpeed">이동 속도</param>
+    /// <param name="isMove">움직이는지에 대한 여부</param>
+    public void PlayMoveAnimation(float moveSpeed, bool isMove);
     
 }

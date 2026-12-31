@@ -17,12 +17,13 @@ public class PlayerView : MonoBehaviour, IPlayerView
     private Rigidbody2D _rb;
     private PlayerPresenter _presenter;
     private CancellationTokenSource _attackCts; //비활성화될 때 공격 반복을 멈추기 위한 취소 소스
-
+    private Animator _anim;
     public Vector2 MoveInput => _inputAction.action.ReadValue<Vector2>();
 
     private void Awake()
     {
         _rb=GetComponent<Rigidbody2D>();
+        _anim=GetComponentInChildren<Animator>();
         _presenter = new PlayerPresenter(this, _statData);
     }
 
@@ -44,6 +45,15 @@ public class PlayerView : MonoBehaviour, IPlayerView
         _attackCts.Cancel();
         _attackCts.Dispose();
     }
+    private void Update()
+    {
+        _presenter.UpdateLookAt();
+    }
+    private void FixedUpdate()
+    {
+        _presenter.UpdateMovement();
+    }
+
 
     public void SetLinearVelocity(Vector2 velocity)
     {
@@ -56,14 +66,7 @@ public class PlayerView : MonoBehaviour, IPlayerView
         transform.rotation = Quaternion.Euler(currentAngle.x, y, currentAngle.z);
     }
 
-    private void Update()
-    {
-        _presenter.UpdateLookAt();
-    }
-    private void FixedUpdate()
-    {
-        _presenter.UpdateMovement();
-    }
+    
 
     public void PlayAttack()
     {
@@ -75,5 +78,11 @@ public class PlayerView : MonoBehaviour, IPlayerView
     public Collider2D[] OverlapCheck()
     {
         return Physics2D.OverlapCircleAll(transform.position, _statData.AttackDistance, _targetLayer);
+    }
+
+    public void PlayMoveAnimation(float moveSpeed, bool isMove)
+    {
+        _anim.SetBool("IsMove", isMove);
+        _anim.SetFloat("MoveSpeed", moveSpeed);
     }
 }
