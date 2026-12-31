@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: PlayerStatData
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStatData
   _moveSpeed: 2
+  _attackInterval: 2
