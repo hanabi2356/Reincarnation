@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b57d745bc84a5d458379440aac3541e, type: 3}
   m_Name: PlayerStatData
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStatData
+  _hp: 100
   _moveSpeed: 2
   _attackInterval: 2
-  _attackDistance: 5
+  _attackRange: 5
