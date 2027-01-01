@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using VContainer;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -13,17 +13,14 @@ public class MonsterView : MonoBehaviour, IMonsterView
 
     private IPlayerTarget _playerTarget;
     public IPlayerTarget Target => _playerTarget;
+
+
     [Inject]
     public void Construct(IPlayerTarget target)
     {
         _playerTarget = target; 
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
 
     private void Awake()
     {
@@ -36,9 +33,15 @@ public class MonsterView : MonoBehaviour, IMonsterView
         _presenter.UpdateMovement();
         
     }
+
     public void SetLinearVelocity(Vector2 velocity)
     {
         _rb.linearVelocity = velocity;
+    }
+
+    public void Die()
+    {
+        Destroy(gameObject);
     }
 
     public void CheckAttackRange(float range)
@@ -51,4 +54,6 @@ public class MonsterView : MonoBehaviour, IMonsterView
     {
         CheckAttackRange(_statData.AttackRange);
     }
+
+    
 }
