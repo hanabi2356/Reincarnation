@@ -40,4 +40,15 @@ public class MonsterView : MonoBehaviour, IMonsterView
     {
         _rb.linearVelocity = velocity;
     }
+
+    public void CheckAttackRange(float range)
+    {
+        Gizmos.color = Color.azure;
+        Gizmos.DrawWireSphere(transform.position, range);
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        CheckAttackRange(_statData.AttackRange);
+    }
 }
