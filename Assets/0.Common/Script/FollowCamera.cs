@@ -1,7 +1,7 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 /// <summary>
-/// Camera°¡ Player¸¦ Ãß°İÇÏµµ·Ï ÇÏ´Â Å¬·¡½º
+/// Cameraê°€ Playerë¥¼ ì¶”ê²©í•˜ë„ë¡ í•˜ëŠ” í´ë˜ìŠ¤
 /// </summary>
 public class FollowCamera : MonoBehaviour
 {
@@ -25,8 +25,8 @@ public class FollowCamera : MonoBehaviour
 
     private void LateUpdate()
     {
-        //Mathf.Exp: ÀÚ¿¬»ó¼ö e (¾à 2.718282)¸¦ °ÅµìÁ¦°öÇÑ °ªÀ» float·Î ¹İÈ¯ÇÏ´Â ÇÔ¼ö 
-        //Áö¼ö °¨¼è °è¼ö: 1f - Mathf.Exp(-lambda * Time.deltaTime)
+        //Mathf.Exp: ìì—°ìƒìˆ˜ e (ì•½ 2.718282)ë¥¼ ê±°ë“­ì œê³±í•œ ê°’ì„ floatë¡œ ë°˜í™˜í•˜ëŠ” í•¨ìˆ˜ 
+        //ì§€ìˆ˜ ê°ì‡  ê³„ìˆ˜: 1f - Mathf.Exp(-lambda * Time.deltaTime)
         float t = 1.0f - Mathf.Exp(-_speed * Time.deltaTime);
         transform.position = Vector3.Lerp(transform.position, GetTargetPosition(), t);
     }

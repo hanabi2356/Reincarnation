@@ -1,44 +1,44 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 /// <summary>
-/// Present°¡ ÇÃ·¹ÀÌ¾î View¿¡ ¿ä±¸ÇÏ´Â ±â´ÉÀ» Á¤ÀÇ
+/// Presentê°€ í”Œë ˆì´ì–´ Viewì— ìš”êµ¬í•˜ëŠ” ê¸°ëŠ¥ì„ ì •ì˜
 /// </summary>
 public interface IPlayerView 
 {
     /// <summary>
-    /// ÇöÀç ÀÌµ¿ ÀÔ·Â(¹æÇâ°ú ¼¼±â)
+    /// í˜„ìž¬ ì´ë™ ìž…ë ¥(ë°©í–¥ê³¼ ì„¸ê¸°)
     /// </summary>
     public Vector2 MoveInput { get; }
 
     /// <summary>
-    /// °è»êÀÌ ³¡³­ ÀÌµ¿ ¼Óµµ¸¦ È­¸éÀÇ ÇÃ·¹ÀÌ¾î¿¡ Àû¿ëÇÑ´Ù
+    /// ê³„ì‚°ì´ ëë‚œ ì´ë™ ì†ë„ë¥¼ í™”ë©´ì˜ í”Œë ˆì´ì–´ì— ì ìš©í•œë‹¤
     /// </summary>
-    /// <param name="velocity">Àû¿ëÇÒ ¼Óµµ</param>
+    /// <param name="velocity">ì ìš©í•  ì†ë„</param>
     public void SetLinearVelocity(Vector2 velocity);
 
     /// <summary>
-    /// X, Z °¢µµ´Â À¯ÁöÇÏ°í Y °¢µµ¸¸ º¯°æÇÑ´Ù.
+    /// X, Z ê°ë„ëŠ” ìœ ì§€í•˜ê³  Y ê°ë„ë§Œ ë³€ê²½í•œë‹¤.
     /// </summary>
-    /// <param name="y">Àû¿ëÇÒ YÃà °¢µµ(µµ ´ÜÀ§)</param>
+    /// <param name="y">ì ìš©í•  Yì¶• ê°ë„(ë„ ë‹¨ìœ„)</param>
     public void SetRotationY(float y);
 
     /// <summary>
-    /// °ø°Ý ½Ã ¹ß»ýÇÏ´Â °ÍµéÀ» È£ÃâÇÏ´Â ÇÔ¼ö
+    /// ê³µê²© ì‹œ ë°œìƒí•˜ëŠ” ê²ƒë“¤ì„ í˜¸ì¶œí•˜ëŠ” í•¨ìˆ˜
     /// </summary>
     public void PlayAttack();
 
     /// <summary>
-    /// ÇÃ·¹ÀÌ¾î Áß½ÉÀÇ °ø°Ý ¹üÀ§ ¾È¿¡ ÀÖ´Â ´ë»ó ·¹ÀÌ¾îÀÇ ÄÝ¶óÀÌ´õ¸¦ ¸ðµÎ ¹ÝÈ¯ÇÑ´Ù
+    /// í”Œë ˆì´ì–´ ì¤‘ì‹¬ì˜ ê³µê²© ë²”ìœ„ ì•ˆì— ìžˆëŠ” ëŒ€ìƒ ë ˆì´ì–´ì˜ ì½œë¼ì´ë”ë¥¼ ëª¨ë‘ ë°˜í™˜í•œë‹¤
     /// </summary>
     /// <returns></returns>
     public Collider2D[] OverlapCheck();
 
     /// <summary>
-    /// ÇÃ·¹ÀÌ¾î°¡ ¿òÁ÷ÀÏ ¶§ Walk ¾Ö´Ï¸ÞÀÌ¼ÇÀ» Àç»ýÇÏ´Â ÇÔ¼ö
-    /// ÀÌµ¿¼Óµµ¿¡ µû¶ó ¾Ö´Ï¸ÞÀÌ¼Ç Àç»ý ¼Óµµ¸¦ ³ôÀÎ´Ù
+    /// í”Œë ˆì´ì–´ê°€ ì›€ì§ì¼ ë•Œ Walk ì• ë‹ˆë©”ì´ì…˜ì„ ìž¬ìƒí•˜ëŠ” í•¨ìˆ˜
+    /// ì´ë™ì†ë„ì— ë”°ë¼ ì• ë‹ˆë©”ì´ì…˜ ìž¬ìƒ ì†ë„ë¥¼ ë†’ì¸ë‹¤
     /// </summary>
-    /// <param name="moveSpeed">ÀÌµ¿ ¼Óµµ</param>
-    /// <param name="isMove">¿òÁ÷ÀÌ´ÂÁö¿¡ ´ëÇÑ ¿©ºÎ</param>
+    /// <param name="moveSpeed">ì´ë™ ì†ë„</param>
+    /// <param name="isMove">ì›€ì§ì´ëŠ”ì§€ì— ëŒ€í•œ ì—¬ë¶€</param>
     public void PlayMoveAnimation(float moveSpeed, bool isMove);
     
 }

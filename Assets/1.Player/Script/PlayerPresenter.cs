@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Threading;
 using Cysharp.Threading.Tasks;
@@ -13,10 +13,10 @@ public class PlayerPresenter
     private Collider2D[] _overlaps;
 
     /// <summary>
-    /// »ç¿ëÇÒ View¿Í ModelÀ» ¿ÜºÎ¿¡¼­ ¹Ş¾Æ ÀúÀåÇÑ´Ù.
+    /// ì‚¬ìš©í•  Viewì™€ Modelì„ ì™¸ë¶€ì—ì„œ ë°›ì•„ ì €ì¥í•œë‹¤.
     /// </summary>
-    /// <param name="view">ÀÔ·ÂÀ» Á¦°øÇÏ°í ¼Óµµ¸¦ Àû¿ëÇÒ View</param>
-    /// <param name="statData">ÇÃ·¹ÀÌ¾î ¼öÄ¡ µ¥ÀÌÅÍ</param>
+    /// <param name="view">ì…ë ¥ì„ ì œê³µí•˜ê³  ì†ë„ë¥¼ ì ìš©í•  View</param>
+    /// <param name="statData">í”Œë ˆì´ì–´ ìˆ˜ì¹˜ ë°ì´í„°</param>
     public PlayerPresenter(IPlayerView view, PlayerStatData statData)
     {
         _view = view;
@@ -24,7 +24,7 @@ public class PlayerPresenter
     }
 
     /// <summary>
-    /// ¹°¸® ÁÖ±â¸¶´Ù ÀÔ·Â¿¡ ÀÌµ¿ ¼Óµµ¸¦ °öÇØ view¿¡ Àü´ŞÇÑ´Ù
+    /// ë¬¼ë¦¬ ì£¼ê¸°ë§ˆë‹¤ ì…ë ¥ì— ì´ë™ ì†ë„ë¥¼ ê³±í•´ viewì— ì „ë‹¬í•œë‹¤
     /// </summary>
     public void UpdateMovement()
     {
@@ -34,7 +34,7 @@ public class PlayerPresenter
     }
 
     /// <summary>
-    /// ÁÂ¿ì ÀÔ·Â ¹æÇâÀÌ ¹Ù²î¾úÀ» ¶§¸¸ ViewÀÇ YÃà °¢µµ¸¦ º¯°æÇÑ´Ù
+    /// ì¢Œìš° ì…ë ¥ ë°©í–¥ì´ ë°”ë€Œì—ˆì„ ë•Œë§Œ Viewì˜ Yì¶• ê°ë„ë¥¼ ë³€ê²½í•œë‹¤
     /// </summary>
     public void UpdateLookAt()
     {
@@ -50,9 +50,9 @@ public class PlayerPresenter
 
     
     /// <summary>
-    /// Ãë¼ÒµÉ ¶§±îÁö °ø°İ °£°İ¸¸Å­ ´ë±âÇÑ µÚ View¿¡ °ø°İ 1È¸¸¦ Áö½ÃÇÑ´Ù
+    /// ì·¨ì†Œë  ë•Œê¹Œì§€ ê³µê²© ê°„ê²©ë§Œí¼ ëŒ€ê¸°í•œ ë’¤ Viewì— ê³µê²© 1íšŒë¥¼ ì§€ì‹œí•œë‹¤
     /// </summary>
-    /// <param name="ct">¹İº¹À» ¸ØÃâ ¶§ »ç¿ëÇÏ´Â Ãë¼Ò ÅäÅ«</param>
+    /// <param name="ct">ë°˜ë³µì„ ë©ˆì¶œ ë•Œ ì‚¬ìš©í•˜ëŠ” ì·¨ì†Œ í† í°</param>
     public async UniTaskVoid RepeatAttack(CancellationToken ct)
     {
         while(ct.IsCancellationRequested == false)
@@ -60,7 +60,7 @@ public class PlayerPresenter
             await UniTask.Delay(TimeSpan.FromSeconds(_statData.AttackInterval), cancellationToken: ct);
             _view.PlayAttack();
             _overlaps = _view.OverlapCheck();
-            //½ÇÁ¦ È÷Æ®
+            //ì‹¤ì œ íˆíŠ¸
         }
     }
 }

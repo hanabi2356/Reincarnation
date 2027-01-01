@@ -1,8 +1,8 @@
-using UnityEditor;
+ï»¿using UnityEditor;
 using UnityEngine;
 
 /// <summary>
-/// AttributeÀÌ¸§À» Readonly·Î ÁöÁ¤ÇÑ´Ù µÚ¿¡ Attribute¸¦ »ı·«ÇØµµ ¹«°üÇÔ
+/// Attributeì´ë¦„ì„ Readonlyë¡œ ì§€ì •í•œë‹¤ ë’¤ì— Attributeë¥¼ ìƒëµí•´ë„ ë¬´ê´€í•¨
 /// </summary>
 public class ReadonlyAttribute : PropertyAttribute
 {

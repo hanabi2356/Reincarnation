@@ -1,18 +1,18 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
 /// <summary>
-/// ¾À¿¡¼­ °øÀ¯ÇÒ ÀÇÁ¸¼ºÀ» VContainer¿¡ µî·ÏÇÏ´Â Å¬·¡½º
+/// ì”¬ì—ì„œ ê³µìœ í•  ì˜ì¡´ì„±ì„ VContainerì— ë“±ë¡í•˜ëŠ” í´ë˜ìŠ¤
 /// </summary>
 public class GameLifeTimeScope : LifetimeScope
 {
-    [SerializeField, Tooltip("¾À¿¡ ¹èÄ¡µÈ Player ÇÒ´ç")] private PlayerView _playerView;
+    [SerializeField, Tooltip("ì”¬ì— ë°°ì¹˜ëœ Player í• ë‹¹")] private PlayerView _playerView;
 
     /// <summary>
-    /// ÄÁÅ×ÀÌ³Ê°¡ ¸¸µé¾îÁú ¶§ È£ÃâµÇ¸ç, ¾ÀÀÇ PlayerView¸¦ IPlayerTargetÀ¸·Î µî·ÏÇÑ´Ù
+    /// ì»¨í…Œì´ë„ˆê°€ ë§Œë“¤ì–´ì§ˆ ë•Œ í˜¸ì¶œë˜ë©°, ì”¬ì˜ PlayerViewë¥¼ IPlayerTargetìœ¼ë¡œ ë“±ë¡í•œë‹¤
     /// </summary>
-    /// <param name="builder">ÀÇÁ¸¼ºÀ» µî·ÏÇÒ ÄÁÅ×ÀÌ³Ê ºô´õ</param>
+    /// <param name="builder">ì˜ì¡´ì„±ì„ ë“±ë¡í•  ì»¨í…Œì´ë„ˆ ë¹Œë”</param>
     protected override void Configure(IContainerBuilder builder)
     {
         builder.RegisterComponent(_playerView).As<IPlayerTarget>();

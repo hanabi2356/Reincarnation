@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.InputSystem;
 using Cysharp.Threading.Tasks;
 using JetBrains.Annotations;
@@ -8,14 +8,14 @@ using System.Threading;
 public class PlayerView : MonoBehaviour, IPlayerView, IPlayerTarget
 {
     
-    [SerializeField, Tooltip("Player/Move ÇÒ´ç")] InputActionReference _inputAction;
+    [SerializeField, Tooltip("Player/Move í• ë‹¹")] InputActionReference _inputAction;
     [SerializeField] LayerMask _targetLayer;
     [SerializeField] private PlayerStatData _statData;
-    [SerializeField] ParticleSystem _attackEffect; //³ªÁß¿¡ Addressables·Î ¿Å±ä ÈÄ °Å±â¼­ ·ÎµåÇÏ´Â ¹æ½ÄÀ¸·Î º¯°æ¿¹Á¤
+    [SerializeField] ParticleSystem _attackEffect; //ë‚˜ì¤‘ì— Addressablesë¡œ ì˜®ê¸´ í›„ ê±°ê¸°ì„œ ë¡œë“œí•˜ëŠ” ë°©ì‹ìœ¼ë¡œ ë³€ê²½ì˜ˆì •
     [SerializeField] Vector2 _attackPointOffset;
     private Rigidbody2D _rb;
     private PlayerPresenter _presenter;
-    private CancellationTokenSource _attackCts; //ºñÈ°¼ºÈ­µÉ ¶§ °ø°İ ¹İº¹À» ¸ØÃß±â À§ÇÑ Ãë¼Ò ¼Ò½º
+    private CancellationTokenSource _attackCts; //ë¹„í™œì„±í™”ë  ë•Œ ê³µê²© ë°˜ë³µì„ ë©ˆì¶”ê¸° ìœ„í•œ ì·¨ì†Œ ì†ŒìŠ¤
     private Animator _anim;
     public Vector2 MoveInput => _inputAction.action.ReadValue<Vector2>();
 
@@ -71,7 +71,7 @@ public class PlayerView : MonoBehaviour, IPlayerView, IPlayerTarget
 
     public void PlayAttack()
     {
-        // Àç»ı Áß¿¡ Play()¸¸ È£ÃâÇÏ¸é ¹«½ÃµÇ¹Ç·Î, ¸ÕÀú ºñ¿ì°í ´Ù½Ã Àç»ıÇÑ´Ù
+        // ì¬ìƒ ì¤‘ì— Play()ë§Œ í˜¸ì¶œí•˜ë©´ ë¬´ì‹œë˜ë¯€ë¡œ, ë¨¼ì € ë¹„ìš°ê³  ë‹¤ì‹œ ì¬ìƒí•œë‹¤
         _attackEffect.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         _attackEffect.Play(true);
     }

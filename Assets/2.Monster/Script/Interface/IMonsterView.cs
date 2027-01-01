@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public interface IMonsterView
 {
@@ -8,10 +8,10 @@ public interface IMonsterView
 
 #if UNITY_EDITOR 
     /// <summary>
-    /// ¸ó½ºÅÍÀÇ °ø°İ ¹üÀ§¸¦ È®ÀÎÇÏ´Â ¿¡µğÅÍ¿ë ÇÔ¼ö
-    /// ÃßÈÄ °ø°İ ÆÇÁ¤À» Ã¼Å©ÇÏ´Â ¸ğ¾çÀÌ ¿©·¯ °³°¡ µÇ¾úÀ» ¶§ È®ÀåÇÏ±âÀ§ÇØ ÇÔ¼ö¸¦ º°µµ·Î ¸¸µé³ùÀ½
+    /// ëª¬ìŠ¤í„°ì˜ ê³µê²© ë²”ìœ„ë¥¼ í™•ì¸í•˜ëŠ” ì—ë””í„°ìš© í•¨ìˆ˜
+    /// ì¶”í›„ ê³µê²© íŒì •ì„ ì²´í¬í•˜ëŠ” ëª¨ì–‘ì´ ì—¬ëŸ¬ ê°œê°€ ë˜ì—ˆì„ ë•Œ í™•ì¥í•˜ê¸°ìœ„í•´ í•¨ìˆ˜ë¥¼ ë³„ë„ë¡œ ë§Œë“¤ë†¨ìŒ
     /// </summary>
-    /// <param name="range">°ø°İ ¹üÀ§</param>
+    /// <param name="range">ê³µê²© ë²”ìœ„</param>
     public void CheckAttackRange(float range);
 #endif
 }
