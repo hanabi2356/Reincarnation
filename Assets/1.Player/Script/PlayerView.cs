@@ -5,7 +5,7 @@ using JetBrains.Annotations;
 using System.Threading;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class PlayerView : MonoBehaviour, IPlayerView
+public class PlayerView : MonoBehaviour, IPlayerView, IPlayerTarget
 {
     
     [SerializeField, Tooltip("Player/Move 할당")] InputActionReference _inputAction;
@@ -18,6 +18,8 @@ public class PlayerView : MonoBehaviour, IPlayerView
     private CancellationTokenSource _attackCts; //비활성화될 때 공격 반복을 멈추기 위한 취소 소스
     private Animator _anim;
     public Vector2 MoveInput => _inputAction.action.ReadValue<Vector2>();
+
+    public Vector2 Position => _rb.position;
 
     private void Awake()
     {
