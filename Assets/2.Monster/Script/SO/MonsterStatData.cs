@@ -8,10 +8,10 @@ public class MonsterStatData : ScriptableObject
     [SerializeField] private float _attackInterval;
     [SerializeField] private float _attackRange;
 
-    public int hp => _hp;
-    public float moveSpeed => _moveSpeed;
-    public float attackInterval => _attackInterval;
-    public float attackRange => _attackRange;
+    public int Hp => _hp;
+    public float MoveSpeed => _moveSpeed;
+    public float AttackInterval => _attackInterval;
+    public float AttackRange => _attackRange;
 
 
 }
