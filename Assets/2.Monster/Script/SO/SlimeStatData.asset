@@ -15,4 +15,4 @@ MonoBehaviour:
   _hp: 10
   _moveSpeed: 1.5
   _attackInterval: 0.5
-  _attackRange: 2
+  _attackRange: 0.29
