@@ -50,5 +50,7 @@ public class MonsterPresenter
         {
             _view.Die();
         }
+
+        _view.PlayHitEffect();
     }
 }

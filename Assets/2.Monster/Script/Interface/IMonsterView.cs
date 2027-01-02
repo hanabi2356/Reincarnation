@@ -12,8 +12,16 @@ public interface IMonsterView
     public void SetLinearVelocity(Vector2 velocity);
 
     /// <summary>
+    /// 피격 시 하얗게 점멸하는 효과를 재생한다
+    /// </summary>
+    public void PlayHitEffect();
+
+    /// <summary>
     /// 체력이 0이 되었을 때 몬스터를 제거한다
+    /// <summary>
     public void Die();
+
+    
 
 #if UNITY_EDITOR 
     /// <summary>
