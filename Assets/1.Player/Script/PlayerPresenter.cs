@@ -4,6 +4,7 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 public class PlayerPresenter
 {
     private readonly IPlayerView _view;
@@ -60,7 +61,18 @@ public class PlayerPresenter
             await UniTask.Delay(TimeSpan.FromSeconds(_statData.AttackInterval), cancellationToken: ct);
             _view.PlayAttack();
             _overlaps = _view.OverlapCheck();
-            //실제 히트
+            HitTarget();
+        }
+    }
+
+    private void HitTarget()
+    {
+        foreach (Collider2D overlap in _overlaps)
+        {
+            if (overlap.TryGetComponent(out IDamageable target))
+            {
+                target.ApplayDamage(_statData.AttackPower);
+            }
         }
     }
 }

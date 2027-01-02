@@ -46,7 +46,6 @@ public class MonsterPresenter
 
         int finalDamage = Mathf.Max(1, Mathf.RoundToInt(damage));
         _currentHp = Mathf.Max(0, _currentHp - finalDamage);
-
         if(_currentHp <= 0)
         {
             _view.Die();

@@ -2,7 +2,7 @@
 using VContainer;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class MonsterView : MonoBehaviour, IMonsterView
+public class MonsterView : MonoBehaviour, IMonsterView, IDamageable
 {
     [SerializeField] private  MonsterStatData _statData;
     private MonsterPresenter _presenter;
@@ -55,5 +55,8 @@ public class MonsterView : MonoBehaviour, IMonsterView
         CheckAttackRange(_statData.AttackRange);
     }
 
-    
+    public void ApplayDamage(float damage)
+    {
+        _presenter.ApplyDamage(damage);
+    }
 }
